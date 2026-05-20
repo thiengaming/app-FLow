@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>FluCare — Nguồn dữ liệu 250 mẫu</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1a56db;--blue-lt:#eef3ff;--blue-bd:#c7d7ff;
+  --red:#dc2626;--green:#15803d;
+  --text:#111827;--muted:#6b7280;--bdr:#e5e7eb;--bg:#f5f6fa;--white:#fff;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;min-height:100vh}
+
+.nav{background:var(--white);border-bottom:1px solid var(--bdr);height:54px;padding:0 28px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;color:var(--blue)}
+.brand-dot{width:30px;height:30px;border-radius:9px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:15px}
+.nav-back{margin-left:auto;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:7px;transition:all .15s}
+.nav-back:hover{background:var(--blue-lt);color:var(--blue)}
+
+.hero{background:var(--blue);padding:40px 32px 34px;color:#fff}
+.hero-tag{display:inline-block;background:rgba(255,255,255,.15);font-size:10.5px;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:13px}
+.hero h1{font-size:clamp(22px,4vw,30px);font-weight:700;margin-bottom:5px}
+.hero p{font-size:13px;opacity:.7}
+
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 80px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:11px;margin-bottom:24px}
+.stat{background:var(--white);border:1px solid var(--bdr);border-radius:13px;padding:14px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.stat-n{font-size:26px;font-weight:700;color:var(--blue);line-height:1}
+.stat-n.r{color:var(--red)}.stat-n.g{color:var(--green)}
+.stat-l{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.search{background:var(--white);border:1px solid var(--bdr);border-radius:9px;padding:8px 13px;font-family:'Inter',sans-serif;font-size:13px;color:var(--text);outline:none;width:190px;transition:border-color .15s}
+.search:focus{border-color:var(--blue)}
+.fb{padding:7px 13px;border-radius:7px;border:1px solid var(--bdr);background:var(--white);color:var(--muted);font-family:'Inter',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .15s}
+.fb:hover,.fb.on{border-color:var(--blue);color:var(--blue);background:var(--blue-lt)}
+.cnt{margin-left:auto;font-size:12px;color:var(--muted);font-family:monospace}
+
+.tbl-card{background:var(--white);border:1px solid var(--bdr);border-radius:18px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead tr{background:var(--blue-lt)}
+th{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--blue);padding:11px 13px;text-align:center;border-bottom:2px solid var(--blue-bd);white-space:nowrap}
+th:first-child{text-align:left}
+td{padding:9px 13px;text-align:center;border-bottom:1px solid var(--bdr);vertical-align:middle}
+td:first-child{text-align:left;font-family:monospace;font-size:11px;color:var(--muted)}
+td:nth-child(2){font-family:monospace;font-weight:600}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafbff}
+
+.dot-y{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.dot-n{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d1d5db}
+.pill-flu{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:6px;background:#fef2f2;color:var(--red);font-size:11px;font-weight:600;border:1px solid #fecaca}
+.pill-ok{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:6px;background:#f0fdf4;color:var(--green);font-size:11px;font-weight:600;border:1px solid #bbf7d0}
+
+footer{background:var(--white);border-top:1px solid var(--bdr);text-align:center;padding:16px;font-size:12px;color:var(--muted);margin-top:40px}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="brand"><div class="brand-dot">🏥</div>FluCare</div>
+  <a class="nav-back" href="index.html">← Quay lại</a>
+</div>
+
+<div class="hero">
+  <div class="hero-tag">UEH · Bài tập nhóm · Dữ liệu huấn luyện</div>
+  <h1>Nguồn Dữ Liệu Huấn Luyện</h1>
+  <p>250 mẫu mô phỏng · 5 đặc trưng · Nhãn nhị phân — mở trực tiếp trên trình duyệt</p>
+</div>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="stat-n">250</div><div class="stat-l">Tổng số mẫu</div></div>
+    <div class="stat"><div class="stat-n r">125</div><div class="stat-l">Có cúm</div></div>
+    <div class="stat"><div class="stat-n g">125</div><div class="stat-l">Không cúm</div></div>
+    <div class="stat"><div class="stat-n">5</div><div class="stat-l">Đặc trưng</div></div>
+    <div class="stat"><div class="stat-n">200</div><div class="stat-l">Epochs</div></div>
+  </div>
+
+  <div class="toolbar">
+    <input class="search" type="search" id="q" placeholder="Tìm kiếm..." oninput="render()">
+    <button class="fb on" id="bAll" onclick="sf('all')">Tất cả</button>
+    <button class="fb"    id="bFlu" onclick="sf('flu')">🚨 Có cúm</button>
+    <button class="fb"    id="bOk"  onclick="sf('ok')">✅ Không cúm</button>
+    <span class="cnt" id="cnt">250 mẫu</span>
+  </div>
+
+  <div class="tbl-card">
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>STT</th><th>Nhiệt độ (°C)</th>
+            <th>Đau đầu</th><th>Ho</th><th>Mệt mỏi</th><th>Đau họng</th>
+            <th>Kết quả</th>
+          </tr>
+        </thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<footer>FluCare &nbsp;·&nbsp; 250 mẫu dữ liệu mô phỏng &nbsp;·&nbsp; UEH Bài tập nhóm · Perceptron Network</footer>
+
+<script>
+const D=[
+  [38.5,1,1,1,1,1],[39.0,1,1,1,1,1],[38.0,1,0,1,1,1],[37.8,1,1,0,1,1],
+  [39.5,1,1,1,0,1],[38.2,0,1,1,1,1],[38.7,1,1,1,1,1],[37.9,1,0,1,0,1],
+  [39.1,1,1,0,1,1],[38.4,0,1,1,1,1],[38.6,1,1,1,0,1],[40.0,1,1,1,1,1],
+  [39.3,1,0,1,1,1],[37.7,1,1,1,1,1],[38.1,1,1,0,0,1],[38.8,1,1,1,1,1],
+  [39.2,1,1,1,0,1],[38.3,1,0,1,1,1],[39.6,1,1,1,1,1],[37.8,0,1,1,1,1],
+  [38.9,1,1,0,1,1],[39.4,1,1,1,1,1],[38.0,1,1,1,0,1],[37.9,1,1,0,1,1],
+  [40.1,1,1,1,1,1],[38.5,1,0,1,1,1],[39.7,1,1,1,1,1],[38.2,1,1,1,1,1],
+  [37.8,1,0,0,1,1],[38.6,1,1,1,0,1],[39.0,0,1,1,1,1],[38.4,1,1,0,1,1],
+  [38.7,1,1,1,1,1],[39.8,1,1,1,1,1],[38.1,1,0,1,1,1],[37.9,0,1,1,1,1],
+  [39.3,1,1,0,1,1],[38.5,1,1,1,0,1],[38.9,1,1,1,1,1],[39.1,1,0,1,1,1],
+  [38.0,1,1,1,1,1],[37.8,1,1,0,0,1],[38.3,1,1,1,1,1],[39.5,1,1,1,1,1],
+  [38.7,0,1,1,1,1],[38.2,1,1,0,1,1],[39.0,1,1,1,0,1],[38.6,1,0,1,1,1],
+  [37.9,1,1,1,1,1],[39.4,1,1,1,1,1],[38.8,1,1,0,1,1],[38.1,1,0,1,1,1],
+  [39.6,1,1,1,1,1],[38.4,1,1,1,0,1],[37.8,1,1,1,1,1],[39.2,0,1,1,1,1],
+  [38.5,1,0,1,1,1],[38.9,1,1,1,1,1],[39.1,1,1,0,1,1],[38.3,1,1,1,0,1],
+  [37.9,1,1,1,1,1],[39.7,1,1,1,1,1],[38.6,1,0,1,1,1],[38.0,1,1,0,1,1],
+  [39.3,1,1,1,1,1],[38.2,1,1,1,0,1],[38.7,0,1,1,1,1],[37.8,1,1,0,1,1],
+  [39.5,1,1,1,1,1],[38.4,1,0,1,1,1],[38.8,1,1,1,1,1],[39.0,1,1,0,0,1],
+  [38.1,1,1,1,1,1],[39.4,1,1,1,1,1],[38.5,1,0,1,0,1],[37.9,1,1,1,1,1],
+  [39.8,1,1,1,1,1],[38.3,0,1,1,1,1],[38.6,1,1,0,1,1],[39.2,1,1,1,1,1],
+  [38.0,1,0,1,1,1],[38.9,1,1,1,0,1],[39.6,1,1,1,1,1],[38.2,1,1,0,1,1],
+  [37.8,1,1,1,1,1],[38.7,1,0,1,1,1],[39.1,1,1,1,1,1],[38.4,1,1,0,0,1],
+  [38.5,1,1,1,1,1],[39.3,1,1,1,1,1],[38.8,0,1,1,1,1],[37.9,1,1,0,1,1],
+  [39.5,1,1,1,0,1],[38.1,1,0,1,1,1],[38.6,1,1,1,1,1],[39.0,1,1,0,1,1],
+  [38.3,1,1,1,1,1],[39.7,1,1,1,1,1],[38.0,1,0,1,0,1],[37.8,1,1,1,1,1],
+  [39.4,1,1,0,1,1],[38.2,1,1,1,1,1],[38.7,1,0,1,1,1],[39.2,1,1,1,0,1],
+  [38.5,0,1,1,1,1],[38.9,1,1,1,1,1],[37.9,1,1,0,1,1],[39.6,1,1,1,1,1],
+  [38.4,1,0,1,1,1],[38.1,1,1,1,0,1],[39.3,1,1,1,1,1],[38.6,1,1,0,1,1],
+  [38.0,1,1,1,1,1],[39.8,1,1,1,1,1],[38.3,1,0,1,1,1],[37.8,0,1,1,1,1],
+  [39.1,1,1,0,1,1],[38.7,1,1,1,0,1],[38.5,1,1,1,1,1],[39.5,1,0,1,1,1],
+  [38.2,1,1,1,1,1],[38.8,1,1,0,0,1],[39.0,1,1,1,1,1],[37.9,1,0,1,1,1],
+  [38.4,1,1,1,0,1],
+  [37.2,0,0,0,0,0],[36.8,0,0,0,0,0],[37.0,0,0,1,0,0],[36.5,0,1,0,0,0],
+  [37.3,0,0,0,1,0],[36.9,1,0,0,0,0],[37.1,0,0,0,0,0],[36.7,0,1,0,1,0],
+  [37.4,0,0,1,0,0],[36.6,0,0,0,0,0],[37.5,1,0,0,1,0],[36.4,0,0,0,0,0],
+  [37.6,0,1,0,0,0],[37.0,0,0,1,1,0],[36.8,0,0,0,0,0],[37.2,1,0,0,0,0],
+  [36.5,0,0,0,1,0],[37.4,0,1,0,0,0],[36.9,0,0,1,0,0],[37.1,0,0,0,0,0],
+  [36.7,1,0,0,0,0],[37.3,0,1,0,1,0],[36.6,0,0,0,0,0],[37.5,0,0,1,0,0],
+  [36.4,0,0,0,0,0],[37.2,0,1,0,0,0],[36.8,0,0,0,1,0],[37.0,1,0,0,0,0],
+  [37.6,0,0,1,0,0],[36.5,0,0,0,0,0],[37.4,0,1,0,1,0],[36.9,0,0,0,0,0],
+  [37.1,1,0,1,0,0],[36.7,0,0,0,0,0],[37.3,0,1,0,0,0],[36.6,0,0,1,0,0],
+  [37.2,0,0,0,1,0],[36.4,0,0,0,0,0],[37.5,1,0,0,0,0],[36.8,0,1,0,0,0],
+  [37.0,0,0,0,0,0],[37.4,0,0,1,1,0],[36.9,0,0,0,0,0],[37.2,0,1,0,0,0],
+  [36.5,1,0,0,1,0],[37.6,0,0,0,0,0],[36.7,0,1,0,0,0],[37.3,0,0,1,0,0],
+  [36.6,0,0,0,0,0],[37.1,0,0,0,1,0],[36.4,0,0,0,0,0],[37.5,0,1,0,0,0],
+  [36.8,0,0,1,0,0],[37.0,1,0,0,0,0],[37.4,0,0,0,0,0],[36.9,0,1,0,1,0],
+  [37.2,0,0,0,0,0],[36.5,0,0,1,0,0],[37.6,0,0,0,0,0],[36.7,1,0,0,0,0],
+  [37.3,0,1,0,0,0],[36.6,0,0,0,1,0],[37.1,0,0,1,0,0],[36.4,0,0,0,0,0],
+  [37.5,0,0,0,0,0],[36.8,0,1,0,0,0],[37.0,0,0,0,0,0],[37.4,1,0,1,0,0],
+  [36.9,0,0,0,0,0],[37.2,0,0,0,1,0],[36.5,0,1,0,0,0],[37.6,0,0,1,0,0],
+  [36.7,0,0,0,0,0],[37.3,1,0,0,0,0],[36.6,0,1,0,1,0],[37.1,0,0,0,0,0],
+  [36.4,0,0,1,0,0],[37.5,0,0,0,0,0],[36.8,0,0,0,0,0],[37.0,0,1,0,0,0],
+  [37.4,0,0,0,1,0],[36.9,1,0,0,0,0],[37.2,0,0,1,0,0],[36.5,0,0,0,0,0],
+  [37.6,0,1,0,0,0],[36.7,0,0,0,0,0],[37.3,0,0,0,0,0],[36.6,1,0,1,0,0],
+  [37.1,0,0,0,1,0],[36.4,0,0,0,0,0],[37.5,0,1,0,0,0],[36.8,0,0,1,0,0],
+  [37.0,0,0,0,0,0],[37.4,0,0,0,0,0],[36.9,0,1,0,1,0],[37.2,1,0,0,0,0],
+  [36.5,0,0,0,0,0],[37.6,0,0,1,0,0],[36.7,0,0,0,0,0],[37.3,0,1,0,0,0],
+  [36.6,0,0,0,1,0],[37.1,0,0,1,0,0],[36.4,1,0,0,0,0],[37.5,0,0,0,0,0],
+  [36.8,0,1,0,0,0],[37.0,0,0,0,0,0],[37.4,0,0,0,1,0],[36.9,0,0,1,0,0],
+  [37.2,1,0,0,1,0],[36.5,0,0,0,0,0],[37.6,0,1,0,0,0],[36.7,0,0,0,0,0],
+  [37.3,0,0,1,0,0],[36.6,0,0,0,0,0],[37.1,0,1,0,1,0],[36.4,0,0,0,0,0],
+  [37.5,1,0,0,0,0],[36.8,0,0,1,0,0],[37.0,0,0,0,1,0],[37.4,0,1,0,0,0],
+  [36.9,0,0,0,0,0],[37.2,0,0,0,0,0],[36.5,0,0,1,1,0],[37.6,1,0,0,0,0],
+  [36.7,0,1,0,0,0],
+];
+
+let cf='all';
+const dot  = v => v ? `<span class="dot-y"></span>` : `<span class="dot-n"></span>`;
+const pill = v => v ? `<span class="pill-flu">🚨 Cúm</span>` : `<span class="pill-ok">✅ Không cúm</span>`;
+
+function render(){
+  const q=document.getElementById('q').value.toLowerCase().trim();
+  const tb=document.getElementById('tb');
+  tb.innerHTML='';
+  let n=0;
+  D.forEach((r,i)=>{
+    if(cf==='flu'&&r[5]!==1)return;
+    if(cf==='ok' &&r[5]!==0)return;
+    if(q&&!`${i+1} ${r[0]} ${r[5]===1?'cúm':'không cúm'}`.includes(q))return;
+    n++;
+    const hot=r[0]>=38;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>#${String(i+1).padStart(3,'0')}</td>
+      <td style="color:${hot?'var(--red)':'var(--text)'}">${r[0].toFixed(1)}</td>
+      ${[1,2,3,4].map(j=>`<td>${dot(r[j])}</td>`).join('')}
+      <td>${pill(r[5])}</td>`;
+    tb.appendChild(tr);
+  });
+  document.getElementById('cnt').textContent=`${n} mẫu`;
+}
+
+function sf(v){
+  cf=v;
+  ['All','Flu','Ok'].forEach(x=>document.getElementById('b'+x).classList.remove('on'));
+  const map={all:'All',flu:'Flu',ok:'Ok'};
+  document.getElementById('b'+map[v]).classList.add('on');
+  render();
+}
+
+render();
+</script>
+</body>
+</html>

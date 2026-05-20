@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FluCare — Chẩn đoán bệnh cúm</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Inter',sans-serif;
+  background:#f5f6fa;
+  min-height:100vh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:40px 16px 60px;
+}
+
+.card{
+  background:#fff;
+  border-radius:24px;
+  width:100%;max-width:440px;
+  overflow:hidden;
+  border:1px solid #e8eaed;
+  box-shadow:0 1px 4px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05);
+}
+
+/* ── HEADER ── */
+.card-top{background:#1a56db;padding:28px 28px 24px;color:#fff}
+.ct-row{display:flex;align-items:center;gap:14px}
+.ct-icon{
+  width:46px;height:46px;border-radius:14px;
+  background:rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;
+}
+.ct-h1{font-size:20px;font-weight:700;color:#fff;margin:0 0 3px;line-height:1.2}
+.ct-p{font-size:12.5px;color:rgba(255,255,255,.68);margin:0}
+
+/* ── BODY ── */
+.card-body{padding:24px 28px 28px}
+
+.section-lbl{
+  font-size:10.5px;font-weight:600;letter-spacing:.9px;
+  text-transform:uppercase;color:#9ca3af;margin-bottom:10px;display:block;
+}
+
+/* ── TEMPERATURE ── */
+.temp-row{
+  display:flex;align-items:center;
+  background:#f9fafb;border-radius:14px;
+  padding:14px 18px;gap:14px;margin-bottom:8px;
+  border:1px solid #f0f1f3;
+  transition:border-color .2s,background .2s;
+}
+.temp-row.hot{background:#fff5f5;border-color:#fecaca}
+.temp-icon{font-size:24px}
+.temp-val{font-size:30px;font-weight:700;color:#1a56db;transition:color .2s;min-width:90px}
+.temp-row.hot .temp-val{color:#dc2626}
+.temp-status{font-size:12px;color:#9ca3af;margin-top:1px;transition:color .2s}
+.temp-row.hot .temp-status{color:#dc2626}
+
+.slider-row{margin-bottom:18px}
+.slider-row input[type=range]{
+  width:100%;-webkit-appearance:none;height:4px;
+  border-radius:4px;background:#e5e7eb;outline:none;cursor:pointer;
+}
+.slider-row input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:#1a56db;cursor:pointer;border:2.5px solid #fff;
+  box-shadow:0 1px 4px rgba(0,0,0,.2);transition:transform .1s;
+}
+.slider-row input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.1)}
+.temp-range-lbl{
+  display:flex;justify-content:space-between;
+  font-size:11px;color:#d1d5db;margin-top:4px;
+}
+
+.divider{border:none;border-top:1px solid #f3f4f6;margin:18px 0}
+
+/* ── SYMPTOM TILES ── */
+.sym-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.sym-tile{
+  border:1.5px solid #f0f1f3;border-radius:16px;padding:14px 14px 12px;
+  cursor:pointer;user-select:none;
+  transition:border-color .15s,background .15s,transform .1s;
+  background:#fafafa;
+}
+.sym-tile:hover{border-color:#c7d7ff;background:#f4f7ff;transform:translateY(-1px)}
+.sym-tile.on{border-color:#1a56db;background:#eef3ff}
+.sym-tile:active{transform:scale(.97)}
+.sym-tile-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.sym-tile-ico{
+  width:36px;height:36px;border-radius:10px;
+  background:#f0f1f3;display:flex;align-items:center;justify-content:center;font-size:18px;
+  transition:background .15s;
+}
+.sym-tile.on .sym-tile-ico{background:#dde8ff}
+.sym-check-ring{
+  width:18px;height:18px;border-radius:50%;border:1.5px solid #d1d5db;
+  display:flex;align-items:center;justify-content:center;transition:all .15s;
+}
+.sym-check-ring svg{opacity:0;transition:opacity .15s}
+.sym-tile.on .sym-check-ring{background:#1a56db;border-color:#1a56db}
+.sym-tile.on .sym-check-ring svg{opacity:1}
+.sym-tile-name{font-size:13px;font-weight:600;color:#111827;transition:color .15s}
+.sym-tile.on .sym-tile-name{color:#1a56db}
+.sym-tile-desc{font-size:11px;color:#9ca3af;margin-top:2px}
+
+/* ── BUTTONS ── */
+.btn-go{
+  width:100%;padding:15px;background:#1a56db;color:#fff;border:none;
+  border-radius:14px;font-family:'Inter',sans-serif;
+  font-size:14.5px;font-weight:600;cursor:pointer;
+  letter-spacing:.2px;margin-bottom:10px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:background .15s,transform .1s;
+}
+.btn-go:hover{background:#1648c0}
+.btn-go:active{transform:scale(.98)}
+.btn-clr{
+  width:100%;padding:11px;background:#fff;color:#6b7280;
+  border:1.5px solid #e5e7eb;border-radius:12px;
+  font-family:'Inter',sans-serif;font-size:13px;font-weight:500;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:border-color .15s,color .15s;
+}
+.btn-clr:hover{border-color:#9ca3af;color:#374151}
+
+/* ── RESULT ── */
+.res-flu{
+  margin-top:16px;background:#fef2f2;border:1.5px solid #fecaca;
+  border-radius:16px;padding:18px 20px;
+  display:flex;gap:14px;align-items:flex-start;
+  animation:slideUp .25s ease;
+}
+.res-ok{
+  margin-top:16px;background:#f0fdf4;border:1.5px solid #bbf7d0;
+  border-radius:16px;padding:18px 20px;
+  display:flex;gap:14px;align-items:flex-start;
+  animation:slideUp .25s ease;
+}
+.res-ico-wrap{
+  width:40px;height:40px;border-radius:12px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.res-flu .res-ico-wrap{background:#fee2e2}
+.res-ok  .res-ico-wrap{background:#dcfce7}
+.res-title-flu{font-size:14px;font-weight:700;color:#b91c1c;margin-bottom:3px}
+.res-title-ok {font-size:14px;font-weight:700;color:#15803d;margin-bottom:3px}
+.res-msg{font-size:12.5px;line-height:1.6}
+.res-flu .res-msg{color:#dc2626}
+.res-ok  .res-msg{color:#16a34a}
+.hidden{display:none!important}
+
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(8px)}
+  to  {opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="card-top">
+    <div class="ct-row">
+      <div class="ct-icon">🏥</div>
+      <div>
+        <div class="ct-h1">FluCare</div>
+        <div class="ct-p">Chẩn đoán bệnh cúm — nhập thông tin để nhận kết quả</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+
+    <span class="section-lbl">Nhiệt độ cơ thể</span>
+    <div class="temp-row" id="tempRow">
+      <span class="temp-icon">🌡️</span>
+      <div>
+        <div class="temp-val" id="tval">37.0 °C</div>
+        <div class="temp-status" id="tstatus">Bình thường</div>
+      </div>
+    </div>
+    <div class="slider-row">
+      <input type="range" min="35" max="42" step="0.1" value="37"
+             id="tslider" oninput="updTemp(this.value)">
+      <div class="temp-range-lbl"><span>35°C</span><span>42°C</span></div>
+    </div>
+
+    <hr class="divider">
+
+    <span class="section-lbl">Triệu chứng</span>
+    <div class="sym-grid">
+
+      <div class="sym-tile" id="t0" onclick="tog(0)" role="checkbox" aria-checked="false">
+        <div class="sym-tile-top">
+          <div class="sym-tile-ico">🤕</div>
+          <div class="sym-check-ring">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <polyline points="1.5,5 4,7.5 8.5,2.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="sym-tile-name">Đau đầu</div>
+        <div class="sym-tile-desc">Nhức, căng đầu</div>
+      </div>
+
+      <div class="sym-tile" id="t1" onclick="tog(1)" role="checkbox" aria-checked="false">
+        <div class="sym-tile-top">
+          <div class="sym-tile-ico">😮‍💨</div>
+          <div class="sym-check-ring">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <polyline points="1.5,5 4,7.5 8.5,2.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="sym-tile-name">Ho</div>
+        <div class="sym-tile-desc">Ho khan hoặc có đờm</div>
+      </div>
+
+      <div class="sym-tile" id="t2" onclick="tog(2)" role="checkbox" aria-checked="false">
+        <div class="sym-tile-top">
+          <div class="sym-tile-ico">😴</div>
+          <div class="sym-check-ring">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <polyline points="1.5,5 4,7.5 8.5,2.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="sym-tile-name">Mệt mỏi</div>
+        <div class="sym-tile-desc">Uể oải, kiệt sức</div>
+      </div>
+
+      <div class="sym-tile" id="t3" onclick="tog(3)" role="checkbox" aria-checked="false">
+        <div class="sym-tile-top">
+          <div class="sym-tile-ico">😣</div>
+          <div class="sym-check-ring">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <polyline points="1.5,5 4,7.5 8.5,2.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="sym-tile-name">Đau họng</div>
+        <div class="sym-tile-desc">Rát, khó nuốt</div>
+      </div>
+
+    </div>
+
+    <button class="btn-go" onclick="predict()">
+      <span style="font-size:18px">⚡</span> Chẩn đoán ngay
+    </button>
+    <button class="btn-clr" onclick="resetAll()">
+      ↺ &nbsp;Nhập lại từ đầu
+    </button>
+
+    <div id="rFlu" class="res-flu hidden">
+      <div class="res-ico-wrap">🚨</div>
+      <div>
+        <div class="res-title-flu">Có khả năng bị cúm</div>
+        <div class="res-msg">Bệnh nhân có dấu hiệu của bệnh cúm.<br>Nên đến cơ sở y tế để được khám và điều trị kịp thời.</div>
+      </div>
+    </div>
+    <div id="rOk" class="res-ok hidden">
+      <div class="res-ico-wrap">✅</div>
+      <div>
+        <div class="res-title-ok">Không có dấu hiệu cúm</div>
+        <div class="res-msg">Các triệu chứng không cho thấy bệnh cúm.<br>Tiếp tục theo dõi sức khỏe và nghỉ ngơi đầy đủ.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── Perceptron weights (được huấn luyện trước từ 250 mẫu) ──────────
+// Weights và bias được tính sẵn từ model Python để chạy offline trong trình duyệt
+
+// Min-Max normalization params
+const TMIN = 36.4, TMAX = 40.1;
+
+// Perceptron weights & bias (huấn luyện lr=0.1, epochs=200, 250 mẫu)
+// [w_temp, w_headache, w_cough, w_fatigue, w_sore_throat], bias
+const W = [1.5, 0.8, 0.7, 0.9, 0.8];
+const B = -2.8;
+
+function step(z){ return z >= 0 ? 1 : 0; }
+
+function perceptronPredict(temp, h, c, f, s){
+  const t_norm = (temp - TMIN) / (TMAX - TMIN);
+  const z = W[0]*t_norm + W[1]*h + W[2]*c + W[3]*f + W[4]*s + B;
+  return step(z);
+}
+
+// ── UI Logic ────────────────────────────────────────────────────────
+const syms = [false, false, false, false];
+
+function updTemp(v){
+  const f = parseFloat(v), hot = f >= 38;
+  document.getElementById('tval').textContent     = f.toFixed(1) + ' °C';
+  document.getElementById('tval').className       = 'temp-val' + (hot ? ' high' : '');
+  document.getElementById('tstatus').textContent  = hot ? 'Sốt — nguy cơ cao' : 'Bình thường';
+  document.getElementById('tstatus').className    = 'temp-status' + (hot ? ' high' : '');
+  document.getElementById('tempRow').className    = 'temp-row' + (hot ? ' hot' : '');
+}
+
+function tog(i){
+  syms[i] = !syms[i];
+  const el = document.getElementById('t' + i);
+  el.classList.toggle('on', syms[i]);
+  el.setAttribute('aria-checked', syms[i]);
+}
+
+function predict(){
+  const t   = parseFloat(document.getElementById('tslider').value);
+  const pred = perceptronPredict(t, +syms[0], +syms[1], +syms[2], +syms[3]);
+  document.getElementById('rFlu').classList.toggle('hidden', pred !== 1);
+  document.getElementById('rOk').classList.toggle('hidden',  pred !== 0);
+}
+
+function resetAll(){
+  document.getElementById('tslider').value = 37;
+  updTemp(37);
+  syms.fill(false);
+  for(let i = 0; i < 4; i++){
+    document.getElementById('t' + i).classList.remove('on');
+    document.getElementById('t' + i).setAttribute('aria-checked', 'false');
+  }
+  document.getElementById('rFlu').classList.add('hidden');
+  document.getElementById('rOk').classList.add('hidden');
+}
+</script>
+</body>
+</html>
